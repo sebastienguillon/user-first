@@ -42,7 +42,10 @@ test("every language has the messages the popup and the manifest use", async () 
   for (const language of languages) {
     const messages = await json(`_locales/${language}/messages.json`);
     assert.deepEqual(Object.keys(messages).sort(), used, language);
-    // The Chrome Web Store's limit for the summary.
-    assert.ok(messages.extensionDescription.message.length <= 132, language);
+    // The summary: the Chrome Web Store's limit, and the text in store/.
+    const summary = messages.extensionDescription.message;
+    assert.ok(summary.length <= 132, language);
+    const listing = await readFile(new URL(`../store/listing.${language}.md`, src), "utf8");
+    assert.ok(listing.includes(`\n\n${summary}\n\n`), `the summary in listing.${language}.md`);
   }
 });

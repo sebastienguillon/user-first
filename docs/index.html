@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User First — right-click where sites block it</title>
+    <meta
+      name="description"
+      content="User First opens your browser’s own right-click menu on pages that block it, one tab at a time. For Chrome and Firefox, in English and French."
+    />
+    <link rel="canonical" href="https://sebastienguillon.github.io/user-first/" />
+    <link rel="alternate" hreflang="en" href="https://sebastienguillon.github.io/user-first/" />
+    <link rel="alternate" hreflang="fr" href="https://sebastienguillon.github.io/user-first/fr/" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="theme-color" content="#20231d" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="./"
+          ><img src="icon.png" width="36" height="36" alt="" />User First</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="./" aria-current="page">Overview</a><a href="privacy.html">Privacy</a
+          ><a href="support.html">Support</a
+          ><a class="lang" href="fr/" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="wrap question" aria-labelledby="headline">
+        <h1 class="headline" id="headline">
+          <span class="unpressed"><span class="key">Right-click disabled</span></span>
+          <span class="answer">Not any <mark>more.</mark></span>
+        </h1>
+        <div class="offer">
+          <p class="lead">
+            Some sites block the right button of your mouse. User First gives it back: your
+            browser’s own menu opens again, to save an image, copy a link or translate a sentence.
+          </p>
+          <div class="install">
+            <a
+              class="button"
+              href="https://github.com/sebastienguillon/user-first#install-locally-in-firefox"
+              >Install in Firefox</a
+            ><a
+              class="button secondary"
+              href="https://github.com/sebastienguillon/user-first#install-locally-in-chrome"
+              >Install in Chrome</a
+            >
+            <p class="status">
+              Store releases are in preparation; until then, these buttons show how to load User
+              First from its source code.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="demo-head">
+          <h2 id="demo-title">Try it on a made-up page.</h2>
+          <div class="switch-wrap">
+            <button
+              class="switch"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Enable right-click on the made-up page"
+              hidden
+            >
+              <span aria-hidden="true">Enable right-click</span
+              ><span class="track" aria-hidden="true"></span
+              ><span class="state" aria-hidden="true">Off</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo">
+          <figure class="frame">
+            <iframe
+              src="demo/en.html"
+              title="Quayside Classics, a made-up car dealer whose page blocks right-click"
+            ></iframe>
+            <figcaption>
+              Quayside Classics is invented for this page, and so is its car. On a phone, press and
+              hold instead of right-clicking.
+            </figcaption>
+          </figure>
+          <aside class="readout" aria-labelledby="readout-title">
+            <div class="readout-top"><b id="readout-title">Enable right-click</b></div>
+            <p id="readout-status" role="status">
+              This panel says what each right-click did on the made-up page.
+            </p>
+            <noscript><p>Turn on JavaScript to try User First on this made-up page.</p></noscript>
+            <ol></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="layers-title">
+        <h2 id="layers-title">What it undoes.</h2>
+        <p class="lead">
+          Sites take the right button away in more than one way. One switch covers them all.
+        </p>
+        <ul class="layers">
+          <li>
+            <h3>The cancelled menu</h3>
+            <p>
+              The page tells your browser to keep its menu closed, on a photo, on a link or
+              everywhere. With the switch on, the page no longer hears of the click, so the menu
+              opens as it would on any other site.<span class="where"
+                >In the demo: right-click the text.</span
+              >
+            </p>
+          </li>
+          <li>
+            <h3>The refusal</h3>
+            <p>
+              A message jumps up as soon as you press the right button, and takes the place of the
+              menu. It stays away too.<span class="where">In the demo: right-click the photo.</span>
+            </p>
+          </li>
+          <li>
+            <h3>The frame</h3>
+            <p>
+              Photo viewers and players often sit in a frame, a page inside the page. The switch
+              covers every frame in the tab.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap section" aria-labelledby="never-title">
+        <h2 id="never-title">On when you ask. Off when you close the tab.</h2>
+        <p class="lead">
+          Most sites leave the right button alone, so User First does nothing until you switch it
+          on.
+        </p>
+        <ul class="never">
+          <li>
+            <strong>It is off by default.</strong>
+            <p>
+              After you install it, every site works exactly as before. When a page refuses a
+              right-click, open the popup and switch it on.
+            </p>
+          </li>
+          <li>
+            <strong>It stays in its tab.</strong>
+            <p>
+              The switch follows the tab from page to page, even to another site. Your other tabs
+              are not affected.
+            </p>
+          </li>
+          <li>
+            <strong>It forgets.</strong>
+            <p>Close the tab and the choice is gone. It is never saved.</p>
+          </li>
+          <li>
+            <strong>It only touches the right button.</strong>
+            <p>
+              Left clicks, scrolling and the keyboard reach the page as usual. Some sites, such as
+              online documents, have a right-click menu of their own: while the switch is on, your
+              browser’s menu takes its place.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap section" aria-labelledby="next-title">
+        <h2 id="next-title">Right-click is the first tool.</h2>
+        <p class="lead">
+          User First is made to hold several small tools, each with its own switch, for what web
+          pages take out of your hands. More will come with later releases.
+        </p>
+      </section>
+
+      <section class="wrap privacy-note" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Nothing leaves<br />your browser.</h2>
+        <div>
+          <p>
+            User First has no server, no analytics and no account. It asks for a single permission,
+            storage, to remember in memory which tabs it is switched on in. To work on any site, it
+            has to run on every site you visit, which your browser shows as access to all websites.
+          </p>
+          <p>
+            It does not read the pages: it only stands between them and your right button.
+            <a href="privacy.html">Read exactly what it does and keeps</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap close" aria-labelledby="close-title">
+        <div class="close-text">
+          <h2 id="close-title">Read the code that runs in your pages.</h2>
+          <p>
+            User First is open source under the MIT License. It ships as it is written, in plain
+            JavaScript, with tests in Chromium and Firefox.
+          </p>
+        </div>
+        <p class="links">
+          <a href="https://github.com/sebastienguillon/user-first">Source code on GitHub</a
+          ><a href="https://github.com/sebastienguillon/user-first/issues/new"
+            >Report a page that still blocks the menu</a
+          >
+        </p>
+        <div class="install">
+          <a
+            class="button"
+            href="https://github.com/sebastienguillon/user-first#install-locally-in-firefox"
+            >Install in Firefox</a
+          ><a
+            class="button secondary"
+            href="https://github.com/sebastienguillon/user-first#install-locally-in-chrome"
+            >Install in Chrome</a
+          >
+          <p class="status">Store releases in preparation.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>
+          User First is an independent project by Sébastien Guillon. It is not affiliated with the
+          websites it runs on.
+        </p>
+        <p>
+          <a href="privacy.html">Privacy policy</a> · <a href="support.html">Support</a> ·
+          <a href="https://github.com/sebastienguillon/user-first">GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

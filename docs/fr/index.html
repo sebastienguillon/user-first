@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User First — le clic droit, là où les sites le bloquent</title>
+    <meta
+      name="description"
+      content="User First ouvre le menu du clic droit de votre navigateur sur les pages qui le bloquent, un onglet à la fois. Pour Chrome et Firefox, en français et en anglais."
+    />
+    <link rel="canonical" href="https://sebastienguillon.github.io/user-first/fr/" />
+    <link rel="alternate" hreflang="en" href="https://sebastienguillon.github.io/user-first/" />
+    <link rel="alternate" hreflang="fr" href="https://sebastienguillon.github.io/user-first/fr/" />
+    <link rel="icon" type="image/png" href="../icon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <meta name="theme-color" content="#20231d" />
+    <script src="../site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Aller au contenu</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="./"
+          ><img src="../icon.png" width="36" height="36" alt="" />User First</a
+        >
+        <nav aria-label="Navigation principale">
+          <a href="./" aria-current="page">Présentation</a
+          ><a href="confidentialite.html">Confidentialité</a><a href="aide.html">Aide</a
+          ><a class="lang" href="../" hreflang="en" lang="en">English</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="wrap question" aria-labelledby="headline">
+        <h1 class="headline" id="headline">
+          <span class="unpressed"><span class="key">Clic droit désactivé</span></span>
+          <span class="answer">Plus <mark>maintenant.</mark></span>
+        </h1>
+        <div class="offer">
+          <p class="lead">
+            Certains sites bloquent le bouton droit de votre souris. User First vous le rend : le
+            menu de votre navigateur s’ouvre de nouveau, pour enregistrer une image, copier un lien
+            ou traduire une phrase.
+          </p>
+          <div class="install">
+            <a
+              class="button"
+              href="https://github.com/sebastienguillon/user-first#install-locally-in-firefox"
+              >Installer dans Firefox</a
+            ><a
+              class="button secondary"
+              href="https://github.com/sebastienguillon/user-first#install-locally-in-chrome"
+              >Installer dans Chrome</a
+            >
+            <p class="status">
+              Les versions des boutiques sont en préparation ; en attendant, ces boutons expliquent
+              comment charger User First depuis son code source.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap demo-section" id="demo" aria-labelledby="demo-title">
+        <div class="demo-head">
+          <h2 id="demo-title">Essayez-le sur une page inventée.</h2>
+          <div class="switch-wrap">
+            <button
+              class="switch"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              aria-label="Activer le clic droit sur la page inventée"
+              hidden
+            >
+              <span aria-hidden="true">Activer le clic droit</span
+              ><span class="track" aria-hidden="true"></span
+              ><span class="state" aria-hidden="true">Désactivé</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo">
+          <figure class="frame">
+            <iframe
+              src="../demo/fr.html"
+              title="Quai des Classiques, un vendeur de voitures inventé dont la page bloque le clic droit"
+            ></iframe>
+            <figcaption>
+              Quai des Classiques est inventé pour cette page, tout comme sa voiture. Sur un
+              téléphone, appuyez longuement au lieu de faire un clic droit.
+            </figcaption>
+          </figure>
+          <aside class="readout" aria-labelledby="readout-title">
+            <div class="readout-top"><b id="readout-title">Activer le clic droit</b></div>
+            <p id="readout-status" role="status">
+              Ce panneau dit ce que chaque clic droit a donné sur la page inventée.
+            </p>
+            <noscript
+              ><p>Activez JavaScript pour essayer User First sur cette page inventée.</p></noscript
+            >
+            <ol></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="layers-title">
+        <h2 id="layers-title">Ce qu’il défait.</h2>
+        <p class="lead">
+          Les sites retirent le bouton droit de plusieurs façons. Un seul interrupteur les couvre
+          toutes.
+        </p>
+        <ul class="layers">
+          <li>
+            <h3>Le menu annulé</h3>
+            <p>
+              La page demande à votre navigateur de garder son menu fermé, sur une photo, sur un
+              lien ou partout. Une fois l’interrupteur activé, la page n’est plus prévenue du clic,
+              et le menu s’ouvre comme sur n’importe quel autre site.<span class="where"
+                >Dans la démonstration : faites un clic droit sur le texte.</span
+              >
+            </p>
+          </li>
+          <li>
+            <h3>Le refus</h3>
+            <p>
+              Un message surgit dès que vous appuyez sur le bouton droit, et prend la place du menu.
+              Lui aussi disparaît.<span class="where"
+                >Dans la démonstration : faites un clic droit sur la photo.</span
+              >
+            </p>
+          </li>
+          <li>
+            <h3>Le cadre</h3>
+            <p>
+              Les visionneuses de photos et les lecteurs se trouvent souvent dans un cadre, une page
+              dans la page. L’interrupteur couvre tous les cadres de l’onglet.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap section" aria-labelledby="never-title">
+        <h2 id="never-title">
+          Activé quand vous le demandez. Désactivé quand vous fermez l’onglet.
+        </h2>
+        <p class="lead">
+          La plupart des sites ne touchent pas au bouton droit : User First ne fait donc rien tant
+          que vous ne l’activez pas.
+        </p>
+        <ul class="never">
+          <li>
+            <strong>Il est désactivé par défaut.</strong>
+            <p>
+              Après l’installation, chaque site fonctionne exactement comme avant. Quand une page
+              refuse un clic droit, ouvrez la fenêtre de User First et activez l’interrupteur.
+            </p>
+          </li>
+          <li>
+            <strong>Il reste dans son onglet.</strong>
+            <p>
+              L’interrupteur suit l’onglet de page en page, même vers un autre site. Vos autres
+              onglets ne changent pas.
+            </p>
+          </li>
+          <li>
+            <strong>Il oublie.</strong>
+            <p>Fermez l’onglet, et le choix disparaît. Il n’est jamais enregistré.</p>
+          </li>
+          <li>
+            <strong>Il ne touche qu’au bouton droit.</strong>
+            <p>
+              Les clics gauches, le défilement et le clavier parviennent à la page comme d’habitude.
+              Certains sites, comme les documents en ligne, ont leur propre menu de clic droit :
+              tant que l’interrupteur est activé, celui de votre navigateur le remplace.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap section" aria-labelledby="next-title">
+        <h2 id="next-title">Le clic droit est le premier outil.</h2>
+        <p class="lead">
+          User First est fait pour réunir plusieurs petits outils, chacun avec son interrupteur,
+          pour ce que les pages web vous retirent des mains. D’autres viendront avec les prochaines
+          versions.
+        </p>
+      </section>
+
+      <section class="wrap privacy-note" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Rien ne quitte<br />votre navigateur.</h2>
+        <div>
+          <p>
+            User First n’a ni serveur, ni statistiques, ni compte. Il demande une seule
+            autorisation, le stockage, pour retenir en mémoire dans quels onglets il est activé.
+            Pour fonctionner sur n’importe quel site, il doit s’exécuter sur tous ceux que vous
+            visitez, ce que votre navigateur présente comme un accès à tous les sites web.
+          </p>
+          <p>
+            Il ne lit pas les pages : il se place seulement entre elles et votre bouton droit.
+            <a href="confidentialite.html">Lire exactement ce qu’il fait et ce qu’il conserve</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="wrap close" aria-labelledby="close-title">
+        <div class="close-text">
+          <h2 id="close-title">Lisez le code qui s’exécute dans vos pages.</h2>
+          <p>
+            User First est un logiciel libre sous licence MIT. Il est distribué tel qu’il est écrit,
+            en JavaScript simple, avec des tests dans Chromium et Firefox.
+          </p>
+        </div>
+        <p class="links">
+          <a href="https://github.com/sebastienguillon/user-first">Code source sur GitHub</a
+          ><a href="https://github.com/sebastienguillon/user-first/issues/new"
+            >Signaler une page qui bloque encore le menu</a
+          >
+        </p>
+        <div class="install">
+          <a
+            class="button"
+            href="https://github.com/sebastienguillon/user-first#install-locally-in-firefox"
+            >Installer dans Firefox</a
+          ><a
+            class="button secondary"
+            href="https://github.com/sebastienguillon/user-first#install-locally-in-chrome"
+            >Installer dans Chrome</a
+          >
+          <p class="status">Versions des boutiques en préparation.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>
+          User First est un projet indépendant de Sébastien Guillon. Il n’est lié à aucun des sites
+          où il s’exécute.
+        </p>
+        <p>
+          <a href="confidentialite.html">Politique de confidentialité</a> ·
+          <a href="aide.html">Aide</a> ·
+          <a href="https://github.com/sebastienguillon/user-first">GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

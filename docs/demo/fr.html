@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>
+      Quai des Classiques, un vendeur de voitures inventé pour la démonstration de User First
+    </title>
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js"></script>
+    <script src="right-click.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="name">Quai des Classiques</p>
+      <p class="tag">Vendeur de voitures inventé</p>
+    </header>
+    <main>
+      <img
+        class="photo"
+        src="car.svg"
+        width="960"
+        height="600"
+        alt="Une voiture rouge à quatre portes garée sur un quai"
+        data-what="photo"
+      />
+      <h1>1978 Corvane 1600 GL</h1>
+      <p class="facts">Rouge · 4 portes · 61 000 km · première main</p>
+      <p data-what="text">
+        Gardée au sec dans un garage du port et sortie le dimanche. Les chromes sont d’origine,
+        l’odeur des sièges aussi.
+      </p>
+      <p><a href="#other" data-what="link">Voir les autres voitures</a></p>
+    </main>
+    <p class="refusal" role="alert" hidden>
+      Désolé, le clic droit n’est pas disponible sur ce site.
+    </p>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>A made-up car on a quay</title>
+  <rect width="960" height="600" fill="#e4e9e2"/>
+  <circle cx="742" cy="128" r="46" fill="#f4e3b2"/>
+  <path d="M0 268 L120 214 L230 250 L360 196 L520 256 L660 222 L800 262 L960 226 V330 H0Z" fill="#c3cec5"/>
+  <rect y="300" width="960" height="86" fill="#8fadac"/>
+  <path d="M40 326h120M230 344h90M520 322h140M740 350h110M400 362h70" stroke="#b4cbc9" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#7b6a58"><path d="M30 300V212l62-34 62 34v88z"/><path d="M154 300V226h96v74z" fill="#94806a"/></g>
+  <g fill="#e9e0c9"><path d="M80 300v-46h26v46zM176 246h18v22h-18zM210 246h18v22h-18z"/></g>
+  <rect y="380" width="960" height="220" fill="#d6cfbd"/>
+  <path d="M0 380h960v12H0z" fill="#b9b09a"/>
+  <path d="M0 470h960M0 540h960M150 392l-60 208M420 392l-22 208M690 392l22 208M880 392l70 208" stroke="#c6bea9" stroke-width="3"/>
+  <ellipse cx="482" cy="508" rx="404" ry="20" fill="#20231d" opacity=".22"/>
+  <!-- The car, facing right. -->
+  <path d="M96 440 100 372q2-20 26-24l158-14 66-82q9-11 26-11h172q16 0 27 10l86 82 166 18q34 4 38 32l6 57q0 14-16 14H112q-16 0-16-14z" fill="#b4452f"/>
+  <path d="M97 408h776l5 32q0 14-16 14H112q-16 0-16-14z" fill="#8f3422"/>
+  <path d="M310 332l56-68q5-6 14-6h72v74zM468 258h76q9 0 15 6l66 68H468z" fill="#2c3b3d"/>
+  <path d="M330 332l58-74h26l-58 74zM500 332l-30-36v-38h2l62 74z" fill="#50666a"/>
+  <path d="M460 258v186M640 336l8 56M296 334l-6 40" stroke="#8f3422" stroke-width="4" fill="none"/>
+  <path d="M102 386h764" stroke="#efe9da" stroke-width="6"/>
+  <path d="M398 362h34M580 362h34" stroke="#efe9da" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#efe9da"><rect x="78" y="418" width="66" height="16" rx="8"/><rect x="826" y="418" width="66" height="16" rx="8"/></g>
+  <rect x="846" y="364" width="22" height="26" rx="6" fill="#fbf3cf"/><rect x="99" y="364" width="16" height="24" rx="4" fill="#e9a13b"/>
+  <g><circle cx="252" cy="448" r="66" fill="#20231d"/><circle cx="716" cy="448" r="66" fill="#20231d"/></g>
+  <g fill="#33372e"><circle cx="252" cy="452" r="56"/><circle cx="716" cy="452" r="56"/></g>
+  <g fill="#dedace"><circle cx="252" cy="452" r="33"/><circle cx="716" cy="452" r="33"/></g>
+  <g fill="none" stroke="#8b8a7d" stroke-width="5"><circle cx="252" cy="452" r="22"/><circle cx="716" cy="452" r="22"/></g>
+  <g fill="#5c5d52"><circle cx="252" cy="452" r="8"/><circle cx="716" cy="452" r="8"/></g>
+</svg>

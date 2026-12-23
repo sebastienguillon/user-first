@@ -16,6 +16,9 @@
     "start:chrome": "web-ext run --source-dir src --target chromium",
     "start:firefox": "web-ext run --source-dir src",
     "icons": "node scripts/icons.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "site": "node scripts/site.mjs",
+    "site:serve": "node scripts/serve.mjs",
     "package": "pnpm run check && web-ext build --source-dir src --artifacts-dir web-ext-artifacts --overwrite-dest --filename user-first-{version}.zip"
   },
   "devDependencies": {

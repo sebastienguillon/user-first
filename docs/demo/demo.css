@@ -1,0 +1,86 @@
+/* A made-up car dealer's page that blocks right-click, for the homepage demo. */
+body {
+  margin: 0;
+  background: #fff;
+  color: #1c1d1f;
+  font:
+    16px/1.6 Georgia,
+    "Times New Roman",
+    serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px 24px 12px;
+}
+.name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.tag {
+  margin: 0;
+  color: #55585d;
+  font:
+    600 12px/1.4 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
+h1 {
+  margin: 18px 0 4px;
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.facts {
+  margin: 0 0 14px;
+  color: #55585d;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+main p {
+  margin: 0 0 14px;
+}
+a {
+  color: #8f3422;
+}
+
+/* The refusal such sites answer the right button with. */
+.refusal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(360px, calc(100% - 32px));
+  padding: 18px 22px;
+  border-radius: 8px;
+  background: #1c1d1f;
+  color: #fff;
+  font:
+    600 16px/1.45 system-ui,
+    sans-serif;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.refusal[hidden] {
+  display: none;
+}
