@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>A page that blocks right-click</title>
+    <script>
+      // Each blocker that runs leaves its name here.
+      window.ran = [];
+      const block = (name) => (event) => {
+        ran.push(name);
+        event.preventDefault();
+      };
+      window.addEventListener("contextmenu", block("window capture"), true);
+      document.addEventListener("contextmenu", block("document capture"), true);
+      document.addEventListener("contextmenu", block("document"));
+      document.addEventListener("mousedown", (event) => {
+        if (event.button === 2) ran.push("mousedown alert");
+        else ran.push("left mousedown");
+      });
+    </script>
+    <style>
+      img,
+      p,
+      iframe {
+        display: block;
+        width: 300px;
+        height: 100px;
+        margin: 10px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      id="photo"
+      alt="A photo"
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='1'/%3E"
+    />
+    <p
+      id="text"
+      oncontextmenu="
+        ran.push('attribute');
+        return false;
+      "
+    >
+      Text
+    </p>
+    <iframe
+      id="frame"
+      srcdoc="<body style='margin:0;height:100px' oncontextmenu='parent.ran.push(&quot;frame&quot;); return false'>Frame</body>"
+    ></iframe>
+    <script>
+      // As on the site this tool was first written for.
+      document.getElementById("photo").oncontextmenu = function () {
+        ran.push("photo alert");
+        return false;
+      };
+    </script>
+  </body>
+</html>

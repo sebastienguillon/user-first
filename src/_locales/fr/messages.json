@@ -1,0 +1,13 @@
+{
+  "languageTag": { "message": "fr" },
+  "extensionDescription": {
+    "message": "Vous redonne la main sur les pages web. Active le clic droit sur les sites qui le bloquent, dans les onglets choisis."
+  },
+  "rightClickName": { "message": "Activer le clic droit" },
+  "rightClickAbout": {
+    "message": "Ouvre le menu du navigateur sur les pages qui le bloquent. Reste actif dans cet onglet jusqu’à sa fermeture."
+  },
+  "unavailable": {
+    "message": "User First ne peut pas agir sur cette page. Si c’est un site web, rechargez-la. Les pages du navigateur et les boutiques d’extensions sont exclues."
+  }
+}

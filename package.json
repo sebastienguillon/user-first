@@ -1,0 +1,37 @@
+{
+  "name": "user-first",
+  "version": "2026.12.23",
+  "private": true,
+  "description": "A Manifest V3 browser extension that gives the user back control of web pages, one tool at a time.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "lint:ext": "node scripts/lint-ext.mjs",
+    "format": "oxfmt . --write",
+    "format:check": "oxfmt . --check",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run lint:ext",
+    "start:chrome": "web-ext run --source-dir src --target chromium",
+    "start:firefox": "web-ext run --source-dir src",
+    "icons": "node scripts/icons.mjs",
+    "package": "pnpm run check && web-ext build --source-dir src --artifacts-dir web-ext-artifacts --overwrite-dest --filename user-first-{version}.zip"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.66.0",
+    "oxlint": "^1.89.0",
+    "playwright": "1.64.1",
+    "web-ext": "^10.8.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.4.2",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

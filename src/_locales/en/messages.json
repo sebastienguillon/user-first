@@ -1,0 +1,13 @@
+{
+  "languageTag": { "message": "en" },
+  "extensionDescription": {
+    "message": "Puts you back in control of web pages. Enables right-click on sites that block it, in the tabs you choose."
+  },
+  "rightClickName": { "message": "Enable right-click" },
+  "rightClickAbout": {
+    "message": "Opens the browser’s menu on pages that block it. Stays on in this tab until you close it."
+  },
+  "unavailable": {
+    "message": "User First can’t run on this page. If it is a website, reload it. Browser pages and extension stores are off limits."
+  }
+}

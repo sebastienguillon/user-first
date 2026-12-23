@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>User First</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon-32.png" width="20" height="20" alt="" />
+      <h1>User First</h1>
+    </header>
+
+    <main>
+      <!-- One row per tool; data-tool is its name in background.js and content/. -->
+      <label class="row">
+        <span class="text">
+          <span class="name" id="right-click-name" data-i18n="rightClickName"
+            >Enable right-click</span
+          >
+          <span class="about" id="right-click-about" data-i18n="rightClickAbout"
+            >Opens the browser’s menu on pages that block it. Stays on in this tab until you close
+            it.</span
+          >
+        </span>
+        <span class="switch">
+          <input
+            type="checkbox"
+            role="switch"
+            data-tool="rightClick"
+            aria-labelledby="right-click-name"
+            aria-describedby="right-click-about"
+            disabled
+          />
+        </span>
+      </label>
+    </main>
+
+    <p id="unavailable" data-i18n="unavailable" role="status" hidden>
+      User First can’t run on this page. If it is a website, reload it. Browser pages and extension
+      stores are off limits.
+    </p>
+  </body>
+</html>
