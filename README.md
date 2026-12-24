@@ -1,6 +1,6 @@
 # User First
 
-User First is a Manifest V3 browser extension for Chrome and Firefox that gives the user back control of web pages, one tool at a time. It is plain JavaScript with no build step: the browsers load `src/` as it is. Its popup is dark only, in English and French.
+User First is a Manifest V3 browser extension for Chrome and Firefox that gives the user back control of web pages, one tool at a time. It is plain JavaScript that is not bundled or minified: Chrome loads `src/` as it is, and Firefox the same files with its own manifest. Its popup is dark only, in English and French.
 
 ## Tools
 
@@ -18,16 +18,18 @@ User First is not in the stores yet; these steps load it from this repository, i
 4. Select this repository's `src/` directory, the directory containing `manifest.json`.
 5. Reload the tabs that were already open: Chrome does not run a new extension in them.
 
-Chrome lists a warning about the `browser_specific_settings` key, which only Firefox reads; it is harmless.
-
 ## Install locally in Firefox
 
-In Firefox 140 or later:
+In Firefox 140 or later. Firefox needs its own manifest, so its copy of the extension is put together first, with Node.js 24 or later:
+
+```sh
+node scripts/firefox.mjs
+```
 
 1. Open Firefox and enter `about:debugging` in the address bar.
 2. Select **This Firefox**.
 3. Click **Load Temporary Add-on…**.
-4. Select `src/manifest.json` in this repository.
+4. Select `dist-firefox/manifest.json` in this repository.
 
 Firefox removes temporarily loaded extensions when the browser restarts.
 
@@ -40,17 +42,21 @@ Firefox removes temporarily loaded extensions when the browser restarts.
 | `src/background.js`          | Keeps what is on in each tab, in `storage.session`, until the tab closes                  |
 | `src/popup/`                 | The popup, with one switch per tool                                                       |
 | `src/_locales/`              | The texts, one `messages.json` per language                                               |
+| `src/manifest.json`          | Chrome's manifest                                                                         |
+| `firefox/manifest.json`      | Firefox's manifest, which `pnpm firefox` puts with the rest of `src/` in `dist-firefox/`  |
 | `tests/`                     | Tests of the tool in Chromium and Firefox, of the extension, its manifest and its website |
 | `assets/icon.svg`            | The icon's source; `pnpm icons` exports it to `src/icons/` and `docs/icon.png`            |
 | `docs/`                      | The public website, with its French pages in `docs/fr/`                                   |
 | `store/`                     | The store listing's text and release notes, one file per language, and screenshots        |
 | `.github/`                   | The CI workflow, which runs `pnpm check`                                                  |
 
+The manifests differ because Chrome only takes `background.service_worker` and Firefox only `background.scripts`, and each browser warns about the other's. Everything else they share has to be the same in both; `pnpm test` fails if it is not.
+
 The only permission is `storage`. The content scripts run on every http and https page, and do nothing there until a tool is switched on.
 
 ### Add a tool
 
-1. Write `src/content/<tool>.js`, which adds a function to `userFirstTools` that switches the tool on or off, and list it in `src/manifest.json` before `content/main.js`.
+1. Write `src/content/<tool>.js`, which adds a function to `userFirstTools` that switches the tool on or off, and list it in `src/manifest.json` and `firefox/manifest.json` before `content/main.js`.
 2. Add its row to `src/popup/popup.html`, with its name in `data-tool`, and its texts to each `messages.json`.
 3. Add its name to `TAB_TOOLS` in `src/background.js` if, like **Enable right-click**, it lasts as long as the tab. A tool whose choice is remembered needs its state read from and written to `storage.local` in `toolsOf()` and `setTool()`.
 4. Describe it on the website, its privacy policy included, and in both files of `store/`, where it has to fit the single purpose declared to the Chrome Web Store.
@@ -71,11 +77,12 @@ pnpm exec playwright install chromium firefox
 | `pnpm format`        | Format the project                                               |
 | `pnpm start:chrome`  | Run Chromium with the extension, reloading it on source changes  |
 | `pnpm start:firefox` | Run Firefox with the extension, reloading it on source changes   |
+| `pnpm firefox`       | Put the Firefox extension together in `dist-firefox/`            |
 | `pnpm icons`         | Export the icon                                                  |
 | `pnpm site`          | Copy the tool into the website's demo                            |
 | `pnpm site:serve`    | Serve `docs/` at <http://127.0.0.1:8767/> to preview the website |
 | `pnpm screenshots`   | Recreate the store screenshots                                   |
-| `pnpm package`       | Run `pnpm check`, then zip `src/` into `web-ext-artifacts/`      |
+| `pnpm package`       | Run `pnpm check`, then write both ZIPs into `web-ext-artifacts/` |
 
 ### Continuous integration
 
@@ -83,16 +90,16 @@ pnpm exec playwright install chromium firefox
 
 ### Versions
 
-Versions are dates, in the [Calendar Versioning](https://calver.org/) form `YYYY.M.D`, with a fourth number for a second release on the same day, such as `2026.12.23.1`. Set `version` in both `src/manifest.json` and `package.json`; `pnpm test` fails if they differ.
+Versions are dates, in the [Calendar Versioning](https://calver.org/) form `YYYY.M.D`, with a fourth number for a second release on the same day, such as `2026.12.23.1`. Set `version` in `src/manifest.json`, `firefox/manifest.json` and `package.json`; `pnpm test` fails if they differ.
 
 ### Release to the stores
 
 The listing's text, the Chrome Web Store's privacy practices and the release notes are kept in [`store/listing.en.md`](store/listing.en.md) and [`store/listing.fr.md`](store/listing.fr.md), and pasted into each store's dashboard.
 
-1. Set the release's date as `version` in `src/manifest.json` and `package.json`, and add its notes to both listing files.
-2. Run `pnpm package`, which checks everything and writes `web-ext-artifacts/user-first-<version>.zip`. The same ZIP goes to both stores.
-3. Chrome Web Store: in the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole/), upload the ZIP, paste the descriptions, upload the screenshots from `store/screenshots/`, and fill in **Privacy practices** from the listing. Save the draft, then submit for review.
-4. addons.mozilla.org: upload the same ZIP at the [Developer Hub](https://addons.mozilla.org/developers/), select **No** when asked “Do You Need to Submit Source Code?” (the code is not bundled or minified, so no source archive is needed), and paste the release notes. When the listing's text or screenshots changed, update them under Edit Product Page, in both languages.
+1. Set the release's date as `version` in `src/manifest.json`, `firefox/manifest.json` and `package.json`, and add its notes to both listing files.
+2. Run `pnpm package`, which checks everything and writes two ZIPs into `web-ext-artifacts/`: `user-first-<version>.zip` for Chrome and `user-first-firefox-<version>.zip` for Firefox.
+3. Chrome Web Store: in the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole/), upload `user-first-<version>.zip`, paste the descriptions, upload the screenshots from `store/screenshots/`, and fill in **Privacy practices** from the listing. Save the draft, then submit for review.
+4. addons.mozilla.org: upload `user-first-firefox-<version>.zip` at the [Developer Hub](https://addons.mozilla.org/developers/), select **No** when asked “Do You Need to Submit Source Code?” (the code is not bundled, minified or generated, and `pnpm firefox` only copies files, so no source archive is needed), and paste the release notes. When the listing's text or screenshots changed, update them under Edit Product Page, in both languages.
 5. Once a store publishes User First, point the website's install buttons at it, in `docs/index.html` and `docs/fr/index.html`, and drop the note about store releases beside them.
 
 ## Public website

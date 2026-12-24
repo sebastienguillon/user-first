@@ -136,3 +136,26 @@ test("the popup says so where the extension cannot run", async () => {
   await popup.close();
   await page.close();
 });
+
+// What the Errors button would list at chrome://extensions, where Chrome only
+// collects errors in developer mode. Last, as it restarts the extension.
+test("Chrome loads the extension without a warning", async () => {
+  const page = await open("chrome://extensions");
+  const errors = await page.evaluate(async () => {
+    const api = chrome.developerPrivate;
+    await api.updateProfileConfiguration({ inDeveloperMode: true });
+    const [{ id }] = await api.getExtensionsInfo();
+    // reload() resolves too soon: the manifest's errors come with INSTALLED.
+    const installed = new Promise((resolve) => {
+      api.onItemStateChanged.addListener((event) => {
+        if (event.event_type === "INSTALLED") resolve();
+      });
+    });
+    await api.reload(id, { failQuietly: true });
+    await installed;
+    const { manifestErrors, runtimeErrors } = await api.getExtensionInfo(id);
+    return [...manifestErrors, ...runtimeErrors].map((error) => error.message);
+  });
+  assert.deepEqual(errors, []);
+  await page.close();
+});

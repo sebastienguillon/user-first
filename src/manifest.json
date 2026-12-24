@@ -13,8 +13,7 @@
   "minimum_chrome_version": "121",
   "permissions": ["storage"],
   "background": {
-    "service_worker": "background.js",
-    "scripts": ["background.js"]
+    "service_worker": "background.js"
   },
   "content_scripts": [
     {
@@ -31,18 +30,6 @@
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
-    }
-  },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "user-first@sebastienguillon",
-      "strict_min_version": "140.0",
-      "data_collection_permissions": {
-        "required": ["none"]
-      }
-    },
-    "gecko_android": {
-      "strict_min_version": "142.0"
     }
   }
 }

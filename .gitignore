@@ -2,6 +2,9 @@
 node_modules/
 .pnpm-store/
 
+# The Firefox extension, put together by `pnpm firefox`
+dist-firefox/
+
 # Packages written by `pnpm package`
 web-ext-artifacts/
 

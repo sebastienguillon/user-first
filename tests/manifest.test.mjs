@@ -15,11 +15,15 @@ test("the version is a date, the same as in package.json", async () => {
   );
 });
 
-// Chrome reads service_worker and Firefox reads scripts, each ignoring the
-// other; Chrome before 121 refuses a Manifest V3 extension with scripts.
-test("Chrome 121+ and Firefox get the same background script", () => {
-  assert.ok(Number(manifest.minimum_chrome_version) >= 121);
-  assert.deepEqual(manifest.background.scripts, [manifest.background.service_worker]);
+// Chrome only takes background.service_worker and Firefox background.scripts,
+// and each warns about the other's.
+test("Firefox's manifest is Chrome's, but for what only one of them reads", async () => {
+  const { minimum_chrome_version, background, ...shared } = manifest;
+  const { browser_specific_settings, ...firefox } = await json("../firefox/manifest.json");
+  assert.ok(minimum_chrome_version);
+  assert.ok(browser_specific_settings.gecko.id);
+  assert.deepEqual(Object.keys(background), ["service_worker"]);
+  assert.deepEqual(firefox, { ...shared, background: { scripts: [background.service_worker] } });
 });
 
 test("the files the manifest names exist", async () => {

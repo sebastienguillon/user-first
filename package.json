@@ -9,17 +9,18 @@
     "test": "node --test \"tests/**/*.test.mjs\"",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
-    "lint:ext": "node scripts/lint-ext.mjs",
+    "lint:ext": "pnpm run firefox && web-ext lint --source-dir dist-firefox --warnings-as-errors",
     "format": "oxfmt . --write",
     "format:check": "oxfmt . --check",
     "check": "pnpm run lint && pnpm run format:check && pnpm run test && pnpm run lint:ext",
     "start:chrome": "web-ext run --source-dir src --target chromium",
-    "start:firefox": "web-ext run --source-dir src",
+    "start:firefox": "node scripts/firefox.mjs --run",
+    "firefox": "node scripts/firefox.mjs",
     "icons": "node scripts/icons.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "site": "node scripts/site.mjs",
     "site:serve": "node scripts/serve.mjs",
-    "package": "pnpm run check && web-ext build --source-dir src --artifacts-dir web-ext-artifacts --overwrite-dest --filename user-first-{version}.zip"
+    "package": "pnpm run check && pnpm run firefox && web-ext build --source-dir src --artifacts-dir web-ext-artifacts --overwrite-dest --filename user-first-{version}.zip && web-ext build --source-dir dist-firefox --artifacts-dir web-ext-artifacts --overwrite-dest --filename user-first-firefox-{version}.zip"
   },
   "devDependencies": {
     "oxfmt": "^0.66.0",
