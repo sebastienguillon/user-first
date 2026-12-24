@@ -99,6 +99,6 @@ Choose the listing's language at the top of Edit Product Page: English (US) take
 
 Pasted into the Release notes of each new version on addons.mozilla.org; the Chrome Web Store has no such field.
 
-### 2026.12.23
+### 2026.12.24
 
 First release, with one tool: Enable right-click opens your browser's own menu on pages that block it. It is off by default, stays on in its tab from page to page until you close it, and is never saved.

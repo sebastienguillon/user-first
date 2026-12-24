@@ -87,6 +87,6 @@ Choisissez la langue de la fiche en haut de Edit Product Page : Français prend 
 
 Collées dans les notes de version (Release notes) de chaque nouvelle version sur addons.mozilla.org ; le Chrome Web Store n’a pas ce champ.
 
-### 2026.12.23
+### 2026.12.24
 
 Première version, avec un outil : Activer le clic droit ouvre le menu de votre navigateur sur les pages qui le bloquent. Il est désactivé par défaut, reste activé dans son onglet de page en page jusqu’à sa fermeture, et n’est jamais enregistré.

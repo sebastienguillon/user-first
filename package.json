@@ -1,6 +1,6 @@
 {
   "name": "user-first",
-  "version": "2026.12.23",
+  "version": "2026.12.24",
   "private": true,
   "description": "A Manifest V3 browser extension that gives the user back control of web pages, one tool at a time.",
   "license": "MIT",
